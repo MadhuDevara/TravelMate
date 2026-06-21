@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #0a0a0a;
+  --color-secondary: #151515;
+  --color-luxury-gold: #c9a86a;
+  --color-luxury-gold-light: #d4bc8a;
+  --color-luxury-gold-dark: #a88b4a;
+  --color-ivory: #f7f4ef;
+  --color-muted: #a0a0a0;
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --color-surface: #ffffff;
+  --color-border: #e5e5e5;
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory font-body text-primary antialiased;
+  }
+}
+
+@layer utilities {
+  .container-admin {
+    @apply mx-auto w-full max-w-[1600px] px-4 md:px-6 lg:px-8;
+  }
+}

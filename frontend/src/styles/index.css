@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+
+/* =============================================================================
+   TRAVELMATE Design System — Design Tokens
+   Apple × RIMOWA × Porsche Design × Luxury Travel
+   ============================================================================= */
+
+@theme {
+  /* Brand Colors */
+  --color-primary: #0a0a0a;
+  --color-secondary: #151515;
+  --color-luxury-gold: #c9a86a;
+  --color-luxury-gold-light: #d4bc8a;
+  --color-luxury-gold-dark: #a88b4a;
+  --color-ivory: #f7f4ef;
+  --color-ivory-dark: #ebe6dd;
+  --color-muted: #a0a0a0;
+  --color-muted-dark: #6b6b6b;
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+
+  /* Surface Colors */
+  --color-surface: #ffffff;
+  --color-surface-elevated: #fafafa;
+  --color-surface-overlay: rgba(10, 10, 10, 0.6);
+  --color-border: #e5e5e5;
+  --color-border-subtle: #f0f0f0;
+
+  /* Typography — Font Families */
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Typography — Font Sizes */
+  --text-display: 4.5rem;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.01em;
+
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.35;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0.04em;
+
+  /* Section Spacing — vertical rhythm */
+  --spacing-section-sm: 5rem;   /* 80px */
+  --spacing-section: 7.5rem;  /* 120px */
+  --spacing-section-lg: 10rem; /* 160px */
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.04);
+  --shadow-md: 0 4px 12px rgba(10, 10, 10, 0.06);
+  --shadow-lg: 0 8px 24px rgba(10, 10, 10, 0.08);
+  --shadow-xl: 0 16px 48px rgba(10, 10, 10, 0.12);
+  --shadow-luxury: 0 20px 60px rgba(10, 10, 10, 0.15);
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+
+  /* Z-Index Scale */
+  --z-dropdown: 50;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+/* Base Styles */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ivory font-body text-primary antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  ::selection {
+    @apply bg-luxury-gold/20 text-primary;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-luxury-gold;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .luxury-gradient {
+    background: linear-gradient(135deg, var(--color-luxury-gold) 0%, var(--color-luxury-gold-dark) 100%);
+  }
+
+  .luxury-text-gradient {
+    background: linear-gradient(135deg, var(--color-luxury-gold-light) 0%, var(--color-luxury-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-padding {
+    @apply px-4 md:px-8 lg:px-12;
+  }
+
+  .section-space-sm {
+    @apply px-4 py-20 md:px-8 lg:px-12;
+  }
+
+  .section-space {
+    @apply px-4 py-[7.5rem] md:px-8 lg:px-12;
+  }
+
+  .section-space-lg {
+    @apply px-4 py-40 md:px-8 lg:px-12;
+  }
+
+  .section-padding-compact {
+    @apply px-4 pt-12 pb-20 md:px-8 md:pt-16 md:pb-20 lg:px-12;
+  }
+
+  .editorial-image {
+    @apply object-cover object-center;
+  }
+
+  .luxury-image-frame {
+    @apply relative overflow-hidden;
+  }
+
+  .luxury-image-frame::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.15) 0%,
+      rgba(10, 10, 10, 0) 40%,
+      rgba(10, 10, 10, 0.35) 100%
+    );
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .container-luxury {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-8 lg:px-12;
+  }
+}

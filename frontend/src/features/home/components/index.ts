@@ -1,0 +1,11 @@
+export { Section } from './Section';
+export { HeroSection } from './HeroSection';
+export { QuickCategoryNav } from './QuickCategoryNav';
+export { FeaturedCollections } from './FeaturedCollections';
+export { BestSellers } from './BestSellers';
+export { WhyTravelMate } from './WhyTravelMate';
+export { CraftsmanshipStory } from './CraftsmanshipStory';
+export { TravelJournal } from './TravelJournal';
+export { Testimonials } from './Testimonials';
+export { InstagramGallery } from './InstagramGallery';
+export { NewsletterCTA } from './NewsletterCTA';
